@@ -1,0 +1,2508 @@
+{
+	"info": {
+		"_postman_id": "9d833edb-6046-4cac-b3d7-77781704a0c1",
+		"name": "REST_API_Testing_Project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37064111",
+		"_collection_link": "https://akatsuki21.postman.co/workspace/SDET~e62e22f9-546a-4615-ae06-ddbc8198d935/collection/37064111-9d833edb-6046-4cac-b3d7-77781704a0c1?action=share&source=collection_link&creator=37064111"
+	},
+	"item": [
+		{
+			"name": "FakeREST",
+			"item": [
+				{
+					"name": "Activities",
+					"item": [
+						{
+							"name": "listActivities",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful GET request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that each activity of the list has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.be.an('array').that.is.not.empty;\r",
+											"    jsonData.forEach(activity =>  {\r",
+											"        pm.expect(activity).to.have.keys(\"id\", \"title\", \"dueDate\", \"completed\");\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									}
+								],
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Activities",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Activities"
+									]
+								},
+								"description": "Generated from cURL: curl -X GET \"https://fakerestapi.azurewebsites.net/api/v1/Activities\" -H  \"accept: text/plain; v=1.0\""
+							},
+							"response": []
+						},
+						{
+							"name": "createActivity",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"let requestBody = JSON.parse(pm.request.body.raw);\r",
+											"\r",
+											"pm.environment.set(\"activityID\", jsonData.id);\r",
+											"\r",
+											"pm.test(\"Verify successful POST request\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"id\", \"title\", \"dueDate\", \"completed\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body matches request body\", function () {\r",
+											"    pm.expect(jsonData).to.deep.include(requestBody);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json; v=1.0"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 14,\r\n    \"title\": \"Fake REST\",\r\n    \"dueDate\": \"2025-09-16T22:00:26.604Z\",\r\n    \"completed\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Activities",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Activities"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST \"https://fakerestapi.azurewebsites.net/api/v1/Activities\" -H  \"accept: text/plain; v=1.0\" -H  \"Content-Type: application/json; v=1.0\" -d \"{\\\"id\\\":0,\\\"title\\\":\\\"string\\\",\\\"dueDate\\\":\\\"2025-09-16T22:00:26.604Z\\\",\\\"completed\\\":true}\""
+							},
+							"response": []
+						},
+						{
+							"name": "seePostedActivity",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful GET request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"id\", \"title\", \"dueDate\", \"completed\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response ID matches requested activityID\", function () {\r",
+											"    pm.expect(jsonData.id).to.eql(parseInt(pm.environment.get(\"activityID\")));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									}
+								],
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Activities/{{activityID}}",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Activities",
+										"{{activityID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X GET \"https://fakerestapi.azurewebsites.net/api/v1/Activities/20\" -H  \"accept: text/plain; v=1.0\""
+							},
+							"response": []
+						},
+						{
+							"name": "updateActivityWhole",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"let requestBody = JSON.parse(pm.request.body.raw);\r",
+											"\r",
+											"pm.environment.set(\"activityID\", jsonData.id);\r",
+											"\r",
+											"pm.test(\"Verify successful PUT request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"id\", \"title\", \"dueDate\", \"completed\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body matches request body\", function () {\r",
+											"    pm.expect(jsonData).to.deep.include(requestBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that ID in response matches request body ID\", function () {\r",
+											"    pm.expect(jsonData.id).to.eql(requestBody.id);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json; v=1.0"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 21,\r\n    \"title\": \"updated fake rest\",\r\n    \"dueDate\": \"2025-09-16T23:07:25.281Z\",\r\n    \"completed\": true\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Activities/{{activityID}}",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Activities",
+										"{{activityID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X PUT \"https://fakerestapi.azurewebsites.net/api/v1/Activities/14\" -H  \"accept: text/plain; v=1.0\" -H  \"Content-Type: application/json; v=1.0\" -d \"{\\\"id\\\":0,\\\"title\\\":\\\"string\\\",\\\"dueDate\\\":\\\"2025-09-16T23:07:25.281Z\\\",\\\"completed\\\":true}\""
+							},
+							"response": []
+						},
+						{
+							"name": "removeActivity",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Verify successful DELETE request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body is empty\", function () {\r",
+											"    pm.expect(pm.response.text()).to.be.empty;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that activityID environment variable exists\", function () {\r",
+											"    pm.expect(pm.environment.get(\"activityID\")).to.not.be.undefined;\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*"
+									}
+								],
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Activities/{{activityID}}",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Activities",
+										"{{activityID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X DELETE \"https://fakerestapi.azurewebsites.net/api/v1/Activities/25\" -H  \"accept: */*\""
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Authors",
+					"item": [
+						{
+							"name": "listAuthors",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful GET request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that each author of the list has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.be.an('array').that.is.not.empty;\r",
+											"    jsonData.forEach(author =>  {\r",
+											"        pm.expect(author).to.have.keys(\"id\", \"idBook\", \"firstName\", \"lastName\");\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									}
+								],
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Authors",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Authors"
+									]
+								},
+								"description": "Generated from cURL: curl -X GET \"https://fakerestapi.azurewebsites.net/api/v1/Authors\" -H  \"accept: text/plain; v=1.0\""
+							},
+							"response": []
+						},
+						{
+							"name": "createAuthor",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"let requestBody = JSON.parse(pm.request.body.raw);\r",
+											"\r",
+											"pm.environment.set(\"authorID\", jsonData.id);\r",
+											"pm.environment.set(\"authorIDBook\", jsonData.idBook);\r",
+											"\r",
+											"pm.test(\"Verify successful POST request\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"id\", \"idBook\", \"firstName\", \"lastName\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body matches request body\", function () {\r",
+											"    pm.expect(jsonData).to.deep.include(requestBody);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json; v=1.0"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 9,\r\n    \"idBook\": 4,\r\n    \"firstName\": \"George\",\r\n    \"lastName\": \"R. Martin\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Authors",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Authors"
+									]
+								},
+								"description": "Generated from cURL: curl -X POST \"https://fakerestapi.azurewebsites.net/api/v1/Authors\" -H  \"accept: text/plain; v=1.0\" -H  \"Content-Type: application/json; v=1.0\" -d \"{\\\"id\\\":0,\\\"idBook\\\":0,\\\"firstName\\\":\\\"string\\\",\\\"lastName\\\":\\\"string\\\"}\""
+							},
+							"response": []
+						},
+						{
+							"name": "searchByIdBook",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful GET request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.be.an('array').that.is.not.empty;\r",
+											"    jsonData.forEach(author =>  {\r",
+											"        pm.expect(author).to.have.keys(\"id\", \"idBook\", \"firstName\", \"lastName\");\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that all objects of response body has same idBook as request idBook\", function () {\r",
+											"    jsonData.forEach((author) => {\r",
+											"        pm.expect(author.idBook).to.eql(parseInt(pm.environment.get(\"authorIDBook\")));\r",
+											"    });\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									}
+								],
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Authors/authors/books/{{authorIDBook}}",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Authors",
+										"authors",
+										"books",
+										"{{authorIDBook}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X GET \"https://fakerestapi.azurewebsites.net/api/v1/Authors/authors/books/10\" -H  \"accept: text/plain; v=1.0\""
+							},
+							"response": []
+						},
+						{
+							"name": "searchByAuthorId",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful GET request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"id\", \"idBook\", \"firstName\", \"lastName\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response ID matches requested authorID\", function () {\r",
+											"        pm.expect(jsonData.id).to.eql(parseInt(pm.environment.get(\"authorID\")));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									}
+								],
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Authors/{{authorID}}",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Authors",
+										"{{authorID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X GET \"https://fakerestapi.azurewebsites.net/api/v1/Authors/8\" -H  \"accept: text/plain; v=1.0\""
+							},
+							"response": []
+						},
+						{
+							"name": "updateAuthorById",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"let requestBody = JSON.parse(pm.request.body.raw);\r",
+											"\r",
+											"pm.environment.set(\"authorID\", jsonData.id);\r",
+											"\r",
+											"pm.test(\"Verify successful PUT request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"id\", \"idBook\", \"firstName\", \"lastName\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body matches request body\", function () {\r",
+											"    pm.expect(jsonData).to.deep.include(requestBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that authorID in response matches request body ID\", function () {\r",
+											"    pm.expect(jsonData.id).to.eql(requestBody.id);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "accept",
+										"value": "text/plain; v=1.0"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json; v=1.0"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\": 25,\r\n    \"idBook\": 6,\r\n    \"firstName\": \"Chetan\",\r\n    \"lastName\": \"Bhagat\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Authors/{{authorID}}",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Authors",
+										"{{authorID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X PUT \"https://fakerestapi.azurewebsites.net/api/v1/Authors/5\" -H  \"accept: text/plain; v=1.0\" -H  \"Content-Type: application/json; v=1.0\" -d \"{\\\"id\\\":0,\\\"idBook\\\":0,\\\"firstName\\\":\\\"string\\\",\\\"lastName\\\":\\\"string\\\"}\""
+							},
+							"response": []
+						},
+						{
+							"name": "removeAuthorById",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Verify successful DELETE request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body is empty\", function () {\r",
+											"    pm.expect(pm.response.text()).to.be.empty;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that authorID environment variable exists\", function () {\r",
+											"    pm.expect(pm.environment.get(\"authorID\")).to.not.be.undefined;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "accept",
+										"value": "*/*"
+									}
+								],
+								"url": {
+									"raw": "{{fakeRestURL}}/api/v1/Authors/{{authorID}}",
+									"host": [
+										"{{fakeRestURL}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"Authors",
+										"{{authorID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X DELETE \"https://fakerestapi.azurewebsites.net/api/v1/Authors/10\" -H  \"accept: */*\""
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Reqres",
+			"item": [
+				{
+					"name": "Users",
+					"item": [
+						{
+							"name": "listUsers",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"let nameVar = \"Md. Abir Hossain\"\r",
+											"\r",
+											"pm.test(\"Verify that status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has paginaton fields\", function() {\r",
+											"    pm.expect(jsonData).include.keys(\"page\",\"per_page\",\"total\",\"total_pages\",\"data\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response shows page 1 by default\", function () {\r",
+											"    pm.expect(jsonData.page).to.equal(1);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that per_page matches data length\", function () {\r",
+											"    pm.expect(jsonData.per_page).to.equal(jsonData.data.length);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response's Data array is not empty\", function () {\r",
+											"    pm.expect(jsonData.data).to.be.an(\"array\").that.is.not.empty;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that each user of the list has required fields\", function () {\r",
+											"    jsonData.data.forEach(user =>  {\r",
+											"        pm.expect(user).to.have.keys(\"id\", \"email\", \"first_name\", \"last_name\", \"avatar\");\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Validate that correct Pagination formula matches response\", function () {\r",
+											"    pm.expect(jsonData.total_pages).to.eql(Math.ceil(jsonData.total / jsonData.per_page));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response data contains a given name\", function () {\r",
+											"    let fullNames = jsonData.data.map(u => `${u.first_name} ${u.last_name}`);\r",
+											"    pm.expect(fullNames).to.include(nameVar);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{reqresURL}}/api/users/",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "singleUser",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful GET request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has 'data' and 'support' objects\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"data\", \"support\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that data object has required fields\", function () {\r",
+											"    pm.expect(jsonData.data).to.have.keys(\"id\", \"email\", \"first_name\", \"last_name\", \"avatar\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that data object fields have correct data types\", function () {\r",
+											"    let data = jsonData.data;\r",
+											"    pm.expect(data.id).to.be.a(\"number\");\r",
+											"    pm.expect(data.email).to.be.a(\"string\");\r",
+											"    pm.expect(data.first_name).to.be.a(\"string\");\r",
+											"    pm.expect(data.last_name).to.be.a(\"string\");\r",
+											"    pm.expect(data.avatar).to.be.a(\"string\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that support object has required fields\", function () {\r",
+											"    pm.expect(jsonData.support).to.have.keys(\"url\", \"text\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that support object fields have correct data types\", function () {\r",
+											"    let support = jsonData.support;\r",
+											"    pm.expect(support.url).to.be.a(\"string\");\r",
+											"    pm.expect(support.text).to.be.a(\"string\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that data ID matches requested userID\", function () {\r",
+											"    let requestedID = parseInt(pm.collectionVariables.get(\"userID\"));\r",
+											"    pm.expect(jsonData.data.id).to.eql(requestedID);\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"function getRandomNumber(min, max) {\r",
+											"    min = Math.ceil(min);\r",
+											"    max = Math.floor(max);\r",
+											"    return Math.floor(Math.random() * (max - min + 1)) + min;\r",
+											"}\r",
+											"\r",
+											"let randomUserID = getRandomNumber(1, 12);\r",
+											"pm.collectionVariables.set(\"userID\", randomUserID);\r",
+											"console.log(\"Random userID set:\", randomUserID);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{reqresURL}}/api/users/{{userID}}",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"{{userID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "singleUserNotFound",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Verify that status code is 404 Not Found\", function () {\r",
+											"    pm.response.to.have.status(404);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body is empty\", function () {\r",
+											"    pm.expect(pm.response.json()).to.eql({});\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that requested invalid user ID is outside valid range\", function () {\r",
+											"    let invalidID = parseInt(pm.collectionVariables.get(\"invalidResID\"));\r",
+											"    pm.expect(invalidID).to.satisfy(id => id < 1 || id > 12);\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"function getRandomExcluding(min, max, excludeMin, excludeMax) {\r",
+											"    let num;\r",
+											"    do {\r",
+											"        num = Math.floor(Math.random() * (max - min + 1)) + min;\r",
+											"    } while (num >= excludeMin && num <= excludeMax);\r",
+											"    return num;\r",
+											"}\r",
+											"\r",
+											"let randomID = getRandomExcluding(-100, 100, 1, 12);\r",
+											"pm.collectionVariables.set(\"invalidUserID\", randomID);\r",
+											"console.log(\"Random userID (excluding 1-12) set:\", randomID);\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{reqresURL}}/api/users/{{invalidUserID}}",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"{{invalidUserID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "createUser",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful POST request\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response contains required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"name\", \"job\", \"id\", \"createdAt\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response fields have correct values for name and job\", function () {\r",
+											"    pm.expect(jsonData.name).to.eql(\"reigen\");\r",
+											"    pm.expect(jsonData.job).to.eql(\"pseudo exorcist\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that 'id' is returned and is not empty\", function () {\r",
+											"    pm.expect(jsonData.id).to.be.a(\"string\").that.is.not.empty;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that 'createdAt' is returned and is a valid timestamp\", function () {\r",
+											"    pm.expect(jsonData.createdAt).to.be.a(\"string\").that.matches(\r",
+											"        /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.\\d+Z$/\r",
+											"    );\r",
+											"});\r",
+											"\r",
+											"pm.collectionVariables.set(\"createdUserID\", jsonData.id);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"reigen\",\r\n    \"job\": \"pseudo exorcist\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{reqresURL}}/api/users",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"users"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "updateUserPut",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful PUT request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response contains required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"name\", \"job\", \"updatedAt\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response fields have correct values for name and job\", function () {\r",
+											"    let requestData = JSON.parse(pm.request.body.raw);\r",
+											"    pm.expect(jsonData.name).to.eql(requestData.name);\r",
+											"    pm.expect(jsonData.job).to.eql(requestData.job);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that 'updatedAt' is returned and is a valid timestamp\", function () {\r",
+											"    pm.expect(jsonData.updatedAt).to.be.a(\"string\").that.matches(\r",
+											"        /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.\\d+Z$/\r",
+											"    );\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"reigen\",\r\n    \"job\": \"pseudo engineer\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{reqresURL}}/api/users/{{createdUserID}}",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"{{createdUserID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "updateUserPartially",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful PATCH request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response contains updated fields\", function () {\r",
+											"    let requestData = JSON.parse(pm.request.body.raw);\r",
+											"    Object.keys(requestData).forEach(key => {\r",
+											"        pm.expect(jsonData[key]).to.eql(requestData[key]);\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that 'updatedAt' is returned and is a valid timestamp\", function () {\r",
+											"    pm.expect(jsonData.updatedAt).to.be.a(\"string\").that.matches(\r",
+											"        /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.\\d+Z$/\r",
+											"    );\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    // \"name\": \"Ishigami\"\r\n    \"job\": \"pseudo developer\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{reqresURL}}/api/users/{{createdUserID}}",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"{{createdUserID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "deleteUser",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Verify that status code is 204 No Content\", function () {\r",
+											"    pm.response.to.have.status(204);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body is empty\", function () {\r",
+											"    pm.expect(pm.response.text()).to.be.empty;\r",
+											"});\r",
+											"\r",
+											"let deletedUserID = pm.collectionVariables.get(\"createdUserID\");\r",
+											"console.log(\"Deleted User ID:\", deletedUserID);\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{reqresURL}}/api/users/{{createdUserID}}",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"{{createdUserID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delayedResponse",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Verify that status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is above 3000ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.above(3000);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required pagination fields\", function () {\r",
+											"    pm.expect(pm.response.json()).to.include.keys(\"page\", \"per_page\", \"total\", \"total_pages\", \"data\", \"support\");\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{reqresURL}}/api/users?delay=3",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"users"
+									],
+									"query": [
+										{
+											"key": "delay",
+											"value": "3"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Resources",
+					"item": [
+						{
+							"name": "listResource",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful GET request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.include.keys(\"page\", \"per_page\", \"total\", \"total_pages\", \"data\", \"support\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that data is an array and not empty\", function () {\r",
+											"    pm.expect(jsonData.data).to.be.an(\"array\").that.is.not.empty;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that data array length matches per_page value\", function () {\r",
+											"    pm.expect(jsonData.data.length).to.eql(jsonData.per_page);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that each resource has required fields\", function () {\r",
+											"    jsonData.data.forEach(resource => {\r",
+											"        pm.expect(resource).to.have.keys(\"id\", \"name\", \"year\", \"color\", \"pantone_value\");\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that each resource has correct data types\", function () {\r",
+											"    jsonData.data.forEach(resource => {\r",
+											"        pm.expect(resource.id).to.be.a(\"number\");\r",
+											"        pm.expect(resource.name).to.be.a(\"string\");\r",
+											"        pm.expect(resource.year).to.be.a(\"number\");\r",
+											"        pm.expect(resource.color).to.be.a(\"string\");\r",
+											"        pm.expect(resource.pantone_value).to.be.a(\"string\");\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that count of Total equals per_page × total_pages\", function () {\r",
+											"    pm.expect(jsonData.total).to.eql(jsonData.per_page * jsonData.total_pages);\r",
+											"});\r",
+											"\r",
+											"\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{reqresURL}}/api/unknown",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"unknown"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "listSingleResource",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful GET request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has 'data' and 'support' objects\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"data\", \"support\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Veriy that data object has required fields\", function () {\r",
+											"    pm.expect(jsonData.data).to.have.keys(\"id\", \"name\", \"year\", \"color\", \"pantone_value\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that data ID matches requested resID\", function () {\r",
+											"    let requestedID = parseInt(pm.collectionVariables.get(\"resID\"));\r",
+											"    pm.expect(jsonData.data.id).to.eql(requestedID);\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"function getRandomNumber(min, max) {\r",
+											"    min = Math.ceil(min);\r",
+											"    max = Math.floor(max);\r",
+											"    return Math.floor(Math.random() * (max - min + 1)) + min;\r",
+											"}\r",
+											"\r",
+											"let randomID = getRandomNumber(1, 12);\r",
+											"pm.collectionVariables.set(\"resID\", randomID);\r",
+											"console.log(\"Random resID set:\", randomID);\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{reqresURL}}/api/unknown/{{resID}}",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"unknown",
+										"{{resID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "listSingleResourceNotFound",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Verify that status code is 404 Not Found\", function () {\r",
+											"    pm.response.to.have.status(404);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body is empty\", function () {\r",
+											"    pm.expect(pm.response.json()).to.eql({});\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that requested invalid resource ID is outside valid range\", function () {\r",
+											"    let invalidID = parseInt(pm.collectionVariables.get(\"invalidResID\"));\r",
+											"    pm.expect(invalidID).to.satisfy(id => id < 1 || id > 12);\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"function getRandomExcluding(min, max, excludeMin, excludeMax) {\r",
+											"    let num;\r",
+											"    do {\r",
+											"        num = Math.floor(Math.random() * (max - min + 1)) + min;\r",
+											"    } while (num >= excludeMin && num <= excludeMax);\r",
+											"    return num;\r",
+											"}\r",
+											"\r",
+											"let randomID = getRandomExcluding(-100, 100, 1, 12);\r",
+											"pm.collectionVariables.set(\"invalidResID\", randomID);\r",
+											"console.log(\"Random resID (excluding 1-12) set:\", randomID);\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{reqresURL}}/api/unknown/{{invalidResID}}",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"unknown",
+										"{{invalidResID}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Login_Register",
+					"item": [
+						{
+							"name": "registerSuccessful",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"let requestBody = JSON.parse(pm.request.body.raw);\r",
+											"\r",
+											"pm.test(\"Verify successful POST request\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.oneOf([200, 201, 202]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"email\", \"password\", \"id\", \"createdAt\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body matches request body\", function () {\r",
+											"    pm.expect(jsonData).to.deep.include(requestBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that successful registration provides an id\", function () {\r",
+											"    pm.expect(jsonData).to.have.property(\"id\"); \r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"{{regEmail}}\",\r\n    \"password\": \"{{regPassword}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{reqresURL}}/api/register/reg",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"register",
+										"reg"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "registerUnsuccessful",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify that response code is 400 Bad Request\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.eql(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has error field\", function () {\r",
+											"    pm.expect(jsonData).to.have.property(\"error\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that correct error message is displayed\", function () {\r",
+											"    pm.expect(jsonData.error).to.be.oneOf([\"Missing password\", \"Missing email or username\"]);\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"sydney@fife\"\r\n    // \"password\": \"cityslicka\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{reqresURL}}/api/register",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "loginSuccessful",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"// let requestBody = JSON.parse(pm.request.body.raw);\r",
+											"\r",
+											"pm.test(\"Verify successful POST request\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.oneOf([200, 201, 202]);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is less than 500 ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response returns a token\", function () {\r",
+											"    pm.expect(jsonData).to.have.property(\"token\"); \r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that Token is not empty\", function () {\r",
+											"    pm.expect(jsonData.token).to.not.be.empty;\r",
+											"});\r",
+											"\r",
+											"pm.environment.set(\"reqresAuthToken\", jsonData.token);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"{{loginEmail}}\",\r\n    \"password\": \"{{loginPassword}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{reqresURL}}/api/login",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "loginUnsuccessful",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"let requestData = JSON.parse(pm.request.body.raw);\r",
+											"\r",
+											"pm.test(\"Verify that response code is 400 Bad Request\", function () {\r",
+											"    pm.expect(pm.response.code).to.be.eql(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Validate that request body uses invalid credentials\", function () {\r",
+											"    let validEmail = pm.collectionVariables.get(\"loginEmail\");\r",
+											"    let validPass = pm.collectionVariables.get(\"loginPassword\");\r",
+											"    pm.expect(requestData.email).to.not.eql(validEmail);\r",
+											"    pm.expect(requestData.password).to.not.eql(validPass);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that login is failed and no teken is returned\", function () {\r",
+											"    pm.expect(jsonData).to.not.have.property(\"token\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response has error field\", function () {\r",
+											"    pm.expect(jsonData).to.have.property(\"error\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that correct error message is displayed\", function () {\r",
+											"    pm.expect(jsonData.error).to.be.oneOf([\"user not found\", \"Missing email or username\", \"Missing password\"]);\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "x-api-key",
+										"value": "reqres-free-v1",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    // Invalid user\r\n    \"email\": \"peter@klaven\",\r\n    \"password\": \"145785\"\r\n\r\n    // Valid email invalid password\r\n    // \"email\": \"eve.holt@reqres.in\",\r\n    // \"password\": \"145785\"\r\n\r\n    // Invalid email valid password\r\n    // \"email\": \"peter@klaven\",\r\n    // \"password\": \"cityslicka\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{reqresURL}}/api/login",
+									"host": [
+										"{{reqresURL}}"
+									],
+									"path": [
+										"api",
+										"login"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Petstore",
+			"item": [
+				{
+					"name": "Pet",
+					"item": [
+						{
+							"name": "addNewPet",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"function getRandomNumber(min, max) {\r",
+											"    min = Math.ceil(min);\r",
+											"    max = Math.floor(max);\r",
+											"    return Math.floor(Math.random() * (max - min + 1)) + min;\r",
+											"}\r",
+											"\r",
+											"let randomID = getRandomNumber(1, 20);\r",
+											"pm.environment.set(\"petID\", randomID);\r",
+											"console.log(\"Random petID set:\", randomID);\r",
+											"\r",
+											"function getRandomText(length) {\r",
+											"    let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';\r",
+											"    let result = '';\r",
+											"    for (let i = 0; i < length; i++) {\r",
+											"        result += chars.charAt(Math.floor(Math.random() * chars.length));\r",
+											"    }\r",
+											"    return result;\r",
+											"}\r",
+											"\r",
+											"let randomText = getRandomText(10);\r",
+											"pm.environment.set(\"genText\", randomText);\r",
+											"console.log(\"Random genText generated:\", randomText);\r",
+											"\r",
+											"\r",
+											"let petNames = [\"Galaxy Annhilator\", \"Solar Flare\", \"Asteroid Destroyer\"];\r",
+											"let randomIndex = Math.floor(Math.random() * petNames.length);\r",
+											"let selectedPetName = petNames[randomIndex];\r",
+											"\r",
+											"pm.environment.set(\"petName\", selectedPetName);\r",
+											"console.log(\"Random petName set:\", selectedPetName);\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify successful POST request\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 1500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(1500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response contains required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"id\", \"category\", \"name\", \"photoUrls\", \"tags\", \"status\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response id matches petID from pre-request\", function () {\r",
+											"    pm.expect(jsonData.id).to.eql(pm.environment.get(\"petID\"));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that pet name matches randomly selected petName\", function () {\r",
+											"    pm.expect(jsonData.name).to.eql(pm.environment.get(\"petName\"));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that photoUrls array is not empty\", function () {\r",
+											"    pm.expect(jsonData.photoUrls).to.be.an(\"array\").that.is.not.empty;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that tags array is not empty and contains the correct petName\", function () {\r",
+											"    pm.expect(jsonData.tags).to.be.an(\"array\").that.is.not.empty;\r",
+											"    pm.expect(jsonData.tags[0].name).to.eql(pm.environment.get(\"petName\"));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that status field is 'available'\", function () {\r",
+											"    pm.expect(jsonData.status).to.eql(\"available\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": {{petID}},\r\n  \"category\": {\r\n    \"id\": {{petID}},\r\n    \"name\": \"cat\"\r\n  },\r\n  \"name\": \"{{petName}}\",\r\n  \"photoUrls\": [\r\n    \"{{genText}}\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": {{petID}},\r\n      \"name\": \"{{petName}}\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{petStoreURL}}/pet",
+									"host": [
+										"{{petStoreURL}}"
+									],
+									"path": [
+										"pet"
+									]
+								},
+								"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://petstore.swagger.io/v2/pet' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"id\": 0,\r\n  \"category\": {\r\n    \"id\": 0,\r\n    \"name\": \"string\"\r\n  },\r\n  \"name\": \"doggie\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 0,\r\n      \"name\": \"string\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}'"
+							},
+							"response": []
+						},
+						{
+							"name": "getPetByID",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify that status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500); \r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response contains required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"id\", \"category\", \"name\", \"photoUrls\", \"tags\", \"status\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response id matches petID from pre-request\", function () {\r",
+											"    pm.expect(jsonData.id).to.eql(parseInt(pm.environment.get(\"petID\")));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that pet name matches environment variable petName\", function () {\r",
+											"    pm.expect(jsonData.name).to.eql(pm.environment.get(\"petName\"));\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that photoUrls array is not empty\", function () {\r",
+											"    pm.expect(jsonData.photoUrls).to.be.an(\"array\").that.is.not.empty;\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that tags array is not empty and contains correct petName\", function () {\r",
+											"    pm.expect(jsonData.tags).to.be.an(\"array\").that.is.not.empty;\r",
+											"    pm.expect(jsonData.tags[0].name).to.eql(pm.environment.get(\"petName\"));\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{petStoreURL}}/pet/{{petID}}",
+									"host": [
+										"{{petStoreURL}}"
+									],
+									"path": [
+										"pet",
+										"{{petID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://petstore.swagger.io/v2/pet/10' \\\r\n  -H 'accept: application/json'"
+							},
+							"response": []
+						},
+						{
+							"name": "updateExistingPet",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify that status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 1000ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that pet name is updated correctly\", function () {\r",
+											"    pm.expect(jsonData.name).to.eql(\"Meteiorite Terminator\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"id\": {{petID}},\r\n  \"category\": {\r\n    \"id\": {{petID}},\r\n    \"name\": \"cat\"\r\n  },\r\n  \"name\": \"Meteiorite Terminator\",\r\n  \"photoUrls\": [\r\n    \"{{genText}}\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": {{petID}},\r\n      \"name\": \"{{petName}}\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{petStoreURL}}/pet",
+									"host": [
+										"{{petStoreURL}}"
+									],
+									"path": [
+										"pet"
+									]
+								},
+								"description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://petstore.swagger.io/v2/pet' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"id\": 0,\r\n  \"category\": {\r\n    \"id\": 0,\r\n    \"name\": \"string\"\r\n  },\r\n  \"name\": \"doggie\",\r\n  \"photoUrls\": [\r\n    \"string\"\r\n  ],\r\n  \"tags\": [\r\n    {\r\n      \"id\": 0,\r\n      \"name\": \"string\"\r\n    }\r\n  ],\r\n  \"status\": \"available\"\r\n}'"
+							},
+							"response": []
+						},
+						{
+							"name": "updateWithFormData",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify that status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response contains required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"code\", \"type\", \"message\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response message matches petID\", function () {\r",
+											"    pm.expect(jsonData.message).to.eql(pm.environment.get(\"petID\").toString());\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/x-www-form-urlencoded"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "name",
+											"value": "Atlantic Drowner",
+											"type": "text"
+										},
+										{
+											"key": "status",
+											"value": "pending",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{petStoreURL}}/pet/{{petID}}",
+									"host": [
+										"{{petStoreURL}}"
+									],
+									"path": [
+										"pet",
+										"{{petID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://petstore.swagger.io/v2/pet/21' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/x-www-form-urlencoded' \\\r\n  -d 'name=niku&status=updated'"
+							},
+							"response": []
+						},
+						{
+							"name": "uploadImage",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify that status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 2000ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response contains required fields\", function () {\r",
+											"    pm.expect(jsonData).to.have.keys(\"code\", \"type\", \"message\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that type field is 'unknown'\", function () {\r",
+											"    pm.expect(jsonData.type).to.eql(\"unknown\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that message contains the additionalMetadata\", function () {\r",
+											"    pm.expect(jsonData.message).to.include(\"additionalMetadata: shy\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that message includes one of the allowed image types\", function () {\r",
+											"    let allowedTypes = [\"jpg\", \"jpeg\", \"png\", \"bmp\"];\r",
+											"    let message = jsonData.message.toLowerCase();\r",
+											"    pm.expect(allowedTypes.some(type => message.includes(type))).to.be.true;\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "additionalMetadata",
+											"value": "shy",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"contentType": "image/jpeg",
+											"type": "file",
+											"src": "{{filePath}}"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{petStoreURL}}/pet/{{petID}}/uploadImage",
+									"host": [
+										"{{petStoreURL}}"
+									],
+									"path": [
+										"pet",
+										"{{petID}}",
+										"uploadImage"
+									]
+								},
+								"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://petstore.swagger.io/v2/pet/21/uploadImage' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: multipart/form-data' \\\r\n  -F 'additionalMetadata=shy' \\\r\n  -F 'file=@neko 1.jpg;type=image/jpeg'"
+							},
+							"response": []
+						},
+						{
+							"name": "findPetByStatus",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"let petStatuses = [\"available\", \"pending\", \"sold\"];\r",
+											"let randomIndex = Math.floor(Math.random() * petStatuses.length);\r",
+											"let selectedStatus = petStatuses[randomIndex];\r",
+											"\r",
+											"pm.environment.set(\"petStatus\", selectedStatus);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"let jsonData = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Verify that status code is 200 OK\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 1000ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response is an array of objects\", function () {\r",
+											"    pm.expect(jsonData).to.be.an(\"array\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that each pet's status matches the requested petStatus\", function () {\r",
+											"    let expectedStatus = pm.environment.get(\"petStatus\");\r",
+											"    jsonData.forEach(pet => {\r",
+											"        pm.expect(pet.status).to.eql(expectedStatus);\r",
+											"    });\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that at least one pet is returned\", function () {\r",
+											"    pm.expect(jsonData.length).to.be.above(0);\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{petStoreURL}}/pet/findByStatus?status={{petStatus}}",
+									"host": [
+										"{{petStoreURL}}"
+									],
+									"path": [
+										"pet",
+										"findByStatus"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "{{petStatus}}"
+										}
+									]
+								},
+								"description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://petstore.swagger.io/v2/pet/findByStatus?status=available' \\\r\n  -H 'accept: application/json'"
+							},
+							"response": []
+						},
+						{
+							"name": "deletePet",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Verify that status code is 200\", function () {\r",
+											"    pm.response.to.have.status(200);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response time is under 500ms\", function () {\r",
+											"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Verify that response body is empty or contains message\", function () {\r",
+											"    let text = pm.response.text().trim();\r",
+											"    pm.expect(text === \"\" || text.includes(\"Pet not found\")).to.be.true;\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{petStoreURL}}/pet/{{petID}}",
+									"host": [
+										"{{petStoreURL}}"
+									],
+									"path": [
+										"pet",
+										"{{petID}}"
+									]
+								},
+								"description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://petstore.swagger.io/v2/pet/12' \\\r\n  -H 'accept: application/json'"
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "GithubREST_PAT",
+			"item": [
+				{
+					"name": "BearerToken",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Verify that status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{github_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.github.com/user/repos",
+							"protocol": "https",
+							"host": [
+								"api",
+								"github",
+								"com"
+							],
+							"path": [
+								"user",
+								"repos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "OAuth2.0",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Verify that status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "oauth2",
+							"oauth2": [
+							{
+							  "key": "accessToken",
+							  "value": "{{github_token}}",
+							  "type": "string"
+							},
+							{
+							  "key": "addTokenTo",
+							  "value": "header",
+							  "type": "string"
+							},
+							{
+							  "key": "tokenType",
+							  "value": "Bearer",
+							  "type": "string"
+							}
+						  ]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.github.com/user/repos",
+							"protocol": "https",
+							"host": [
+								"api",
+								"github",
+								"com"
+							],
+							"path": [
+								"user",
+								"repos"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "reqresURL",
+			"value": "https://reqres.in"
+		},
+		{
+			"key": "regEmail",
+			"value": "test01@gmail.com"
+		},
+		{
+			"key": "regPassword",
+			"value": "123456"
+		},
+		{
+			"key": "loginEmail",
+			"value": "eve.holt@reqres.in"
+		},
+		{
+			"key": "loginPassword",
+			"value": "cityslicka"
+		},
+		{
+			"key": "resID",
+			"value": "4"
+		},
+		{
+			"key": "invalidResID",
+			"value": "-27"
+		},
+		{
+			"key": "userID",
+			"value": "7"
+		},
+		{
+			"key": "invalidUserID",
+			"value": "-38"
+		},
+		{
+			"key": "createdUserID",
+			"value": "536"
+		}
+	]
+}
